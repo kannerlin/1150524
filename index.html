@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><script>(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6ImE1MTMzNTUyZGIzZmQ1ZWM5NjdlZWFkNjk3ZjNhZTgwYjliNzk1ZjQiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxNTU3Mzc2NzQyMzU3OTczNTc0NiIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzdjMDA0ZDQ0NjA3NTc2ZWZfaW5kZXguaHRtbC05OTQifSwiZXhwIjoxNzc5NTk0OTkzLCJpYXQiOjE3Nzk1OTEzOTMsImFsZyI6IlJTMjU2In0.LPpbAF9OgC-TWOHP1l632BtCi4cvg5FfiQHB8kUs19ktejq0QIgHWUOjR1aZVVPHHoZOtJ_oh-D0P1rv2K9hZ7xAmygf5fW5Frj1kJIcAbuOMs0k2sleYdrnvSs7Ms-B1n10Z-hq88MKUcPj1-0O0T1BjqXhOSKgXv3w396Olk6HY70Bq0UcTkImC7C5ZiK3Dyk16i_Kzl2MGnBwItVGgyoWFa-MtYOpeDdI1GAxxQhRGJji2eIKsARrDVYIi2OAmkfOZptX7R405L2K_50QOx-kC-jQouTflxTj62gPbFk9uDfk6S3n91tObFmTLy6AWcZnzQvRQSpnzJFBDe3WZA","c_7c004d44607576ef_index.html-994")</script><script>(function(){'use strict';var h=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function l(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var n=l(this);
+function p(a,b){if(b)a:{var d=n;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&h(d,a,{configurable:!0,writable:!0,value:b})}}function r(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function t(a){return r(a())}
+p("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});p("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function u(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var v=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let x=null;function y(a={}){return x?x:a.l?x=a.l:x=w(window.getComputedStyle(document.documentElement))}function z(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function A(a,b={}){var d;if(!(d=b.width)){d=z(a,"border-left-width");var c=z(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=z(a,"border-top-width"),c=z(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function B(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function C(a){return t(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function D(a,b,d){return t(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return C(c)})}
+var E=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||E(a,b)};function F(a,b){return y(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function G(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=v();try{b.className=`${b.className} ${f}`}catch(k){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=F(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function H(a){return a.search(/^(data:)/)!==-1}function I(a,b,d){return t(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var k=new FileReader;k.onerror=g;k.onloadend=()=>{try{f(d({o:c,result:k.result}))}catch(m){g(m)}};k.readAsDataURL(e)})})}const J={};function K(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function L(a,b,d){return t(function*(){var c=K(a,b,d.C);if(J[c]!=null)return J[c];d.u&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield I(a,d.i,({o:g,result:k})=>{b||(b=g.headers.get("Content-Type")||"");return k.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.B||""}return J[c]=e})};const M={P:"application/font-woff",R:"application/font-woff",N:"application/font-truetype",v:"application/vnd.ms-fontobject",H:"image/png",F:"image/jpeg",D:"image/jpeg",A:"image/gif",M:"image/tiff",L:"image/svg+xml",O:"image/webp"};function N(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function O(a){return t(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):B(b)})}function aa(a,b){return t(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return B(d)}d=a.poster;d=yield L(d,M[N(d).toLowerCase()]||"",b);return B(d)})}
+function ba(a,b){return t(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield P(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ca(a,b){return t(function*(){return E(a,HTMLCanvasElement)?O(a):E(a,HTMLVideoElement)?aa(a,b):E(a,HTMLIFrameElement)?ba(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function da(a,b,d){return t(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(E(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||E(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>P(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function ea(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):y(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);E(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function fa(a,b){E(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function ha(a,b){return t(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield P(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function P(a,b,d){return t(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ca(c,b)).then(c=>da(a,c,b)).then(c=>{E(c,Element)&&(ea(a,c,b),G(a,c,":before",b),G(a,c,":after",b),E(a,HTMLTextAreaElement)&&(c.textContent=a.value),E(a,HTMLInputElement)&&c.setAttribute("value",a.value),fa(a,c));return c}).then(c=>ha(c,b)):null})};const Q=/url\((['"]?)([^'"]+?)\1\)/g,ia=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,ja=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function ka(a){var b=[];a.replace(Q,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!H(d))}
+function la(a,b,d,c){return t(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield L(e,M[N(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function ma(a,{I:b}){return b?a.replace(ja,d=>{for(;;){let [c,,e]=ia.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
+function R(a,b,d){return t(function*(){if(a.search(Q)===-1)return a;var c=ma(a,d);return ka(c).reduce((e,f)=>e.then(g=>la(g,f,b,d)),Promise.resolve(c))})};function S(a,b,d){return t(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield R(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function na(a,b){return t(function*(){(yield S("background",a,b))||(yield S("background-image",a,b));(yield S("mask",a,b))||(yield S("-webkit-mask",a,b))||(yield S("mask-image",a,b))||(yield S("-webkit-mask-image",a,b))})}
+function oa(a,b){return t(function*(){var d=E(a,HTMLImageElement);if(d&&!H(a.src)||E(a,SVGImageElement)&&!H(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield L(c,M[N(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.m?(...k)=>{try{f(b.m(...k))}catch(m){g(m)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function pa(a,b){return t(function*(){var d=w(a.childNodes).map(c=>T(c,b));yield Promise.all(d).then(()=>a)})}function T(a,b){return t(function*(){E(a,Element)&&(yield na(a,b),yield oa(a,b),yield pa(a,b))})};const U={};function V(a){return t(function*(){var b=U[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return U[a]=b})}function W(a,b){return t(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>t(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return I(g,b.i,({result:k})=>{d=d.replace(f,`url(${k})`);return[f,k]})}));return Promise.all(e).then(()=>d)})}
+function X(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function qa(a,b){return t(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let k=g+1;f=V(f.href).then(m=>W(m,b)).then(m=>X(m).forEach(q=>{try{e.insertRule(q,q.startsWith("@import")?k+=1:e.cssRules.length)}catch(Da){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(k=>k.href==null)||document.styleSheets[0];e.href!=null&&c.push(V(e.href).then(k=>W(k,b)).then(k=>X(k).forEach(m=>{g.insertRule(m,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function ra(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(Q)!==-1)}function sa(a,b){return t(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=w(a.ownerDocument.styleSheets);d=yield qa(d,b);return ra(d)})}
+function ta(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function ua(a,b){return t(function*(){var d=yield sa(a,b),c=ta(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>R(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function va(a,b){return t(function*(){var d=b.j!=null?b.j:b.K?null:yield ua(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function wa(a,b={}){return t(function*(){var {width:d,height:c}=A(a,b),e=yield P(a,b,!0);yield va(e,b);yield T(e,b);u(e,b);return yield D(e,d,c)})}
+function xa(a,b={}){return t(function*(){var {width:d,height:c}=A(a,b),e=yield wa(a,b);e=yield B(e);var f=document.createElement("canvas"),g=f.getContext("2d"),k=b.G||window.devicePixelRatio||1,m=b.h||d,q=b.g||c;f.width=m*k;f.height=q*k;!b.J&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
+f.style.width=`${m}`;f.style.height=`${q}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function ya(a,b={}){return t(function*(){return(yield xa(a,b)).toDataURL()})};const za=["gemini.google.com","corp.google.com","proxy.googlers.com"];function Y(){return document.body.querySelectorAll('[class*="animate"]').length>0}function Z(a){return t(function*(){try{return yield ya(a,{h:a.offsetWidth,g:a.offsetHeight})}catch(d){var b=a.offsetHeight;let c=document.createElement("canvas");c.width=a.offsetWidth;c.height=b;return c.toDataURL("image/png")}})}
+function Aa(){return t(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ba(a){return t(function*(){var b=document.body;if(Y()){var d=yield Aa();b=d;document.body.appendChild(d)}d=yield Z(b);Y()&&document.body.removeChild(b);window.parent.postMessage({type:"SEND_SCREENSHOT",image:d,topOffset:document.documentElement.scrollTop},a.origin)})}function Ca(a){return t(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}
+window.addEventListener("message",a=>t(function*(){if(za.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ba(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ca(a)))}}));
+})();</script><script>(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script>
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.g=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.h="";var l=0,t=null,r=null,q=[],F=new TextEncoder,G=new TextDecoder;
+c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*16|0;return(f===
+"x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;(g=t)==null||g.postMessage(a)}};
+Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script>((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image-preview","imageTransformModelName":"gemini-3-pro-image-preview-11-2025","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image"]})</script><script>(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script>(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>石虎兄妹的冒險 - 差異化輔導教學網</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for friendly rounded text -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&amp;family=Quicksand:wght@500;700&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #fcf8f2; /* 溫暖的米色底，保護眼睛 */
+        }
+        /* 拼音/注音字體留空排版優化 */
+        .story-text {
+            line-height: 2.5rem;
+            letter-spacing: 0.15em;
+        }
+        /* 卡片翻轉效果 */
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.right-2{right:0.5rem}.top-0{top:0px}.top-2{top:0.5rem}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:0.5rem;margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.ml-1{margin-left:0.25rem}.mr-1{margin-right:0.25rem}.mr-2{margin-right:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-12{margin-top:3rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mb-2{margin-bottom:0.5rem}.mr-3{margin-right:0.75rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-3{height:0.75rem}.h-40{height:10rem}.h-48{height:12rem}.h-6{height:1.5rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-40{width:10rem}.w-48{width:12rem}.w-6{width:1.5rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-6xl{max-width:72rem}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.rotate-12{--tw-rotate:12deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-x-3 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.75rem * var(--tw-space-x-reverse));margin-left:calc(0.75rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-b-4{border-bottom-width:4px}.border-l-8{border-left-width:8px}.border-t{border-top-width:1px}.border-t-4{border-top-width:4px}.border-dashed{border-style:dashed}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199 / var(--tw-border-opacity, 1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-cyan-100{--tw-border-opacity:1;border-color:rgb(207 250 254 / var(--tw-border-opacity, 1))}.border-cyan-200{--tw-border-opacity:1;border-color:rgb(165 243 252 / var(--tw-border-opacity, 1))}.border-cyan-300{--tw-border-opacity:1;border-color:rgb(103 232 249 / var(--tw-border-opacity, 1))}.border-cyan-400{--tw-border-opacity:1;border-color:rgb(34 211 238 / var(--tw-border-opacity, 1))}.border-cyan-500{--tw-border-opacity:1;border-color:rgb(6 182 212 / var(--tw-border-opacity, 1))}.border-emerald-100{--tw-border-opacity:1;border-color:rgb(209 250 229 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183 / var(--tw-border-opacity, 1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153 / var(--tw-border-opacity, 1))}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.border-rose-100{--tw-border-opacity:1;border-color:rgb(255 228 230 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-rose-400{--tw-border-opacity:1;border-color:rgb(251 113 133 / var(--tw-border-opacity, 1))}.border-stone-100{--tw-border-opacity:1;border-color:rgb(245 245 244 / var(--tw-border-opacity, 1))}.border-stone-200{--tw-border-opacity:1;border-color:rgb(231 229 228 / var(--tw-border-opacity, 1))}.border-stone-300{--tw-border-opacity:1;border-color:rgb(214 211 209 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-cyan-100{--tw-bg-opacity:1;background-color:rgb(207 250 254 / var(--tw-bg-opacity, 1))}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.bg-cyan-50{--tw-bg-opacity:1;background-color:rgb(236 254 255 / var(--tw-bg-opacity, 1))}.bg-cyan-500{--tw-bg-opacity:1;background-color:rgb(6 182 212 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-rose-400{--tw-bg-opacity:1;background-color:rgb(251 113 133 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.bg-stone-100{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.bg-stone-200{--tw-bg-opacity:1;background-color:rgb(231 229 228 / var(--tw-bg-opacity, 1))}.bg-stone-300{--tw-bg-opacity:1;background-color:rgb(214 211 209 / var(--tw-bg-opacity, 1))}.bg-stone-50{--tw-bg-opacity:1;background-color:rgb(250 250 249 / var(--tw-bg-opacity, 1))}.bg-stone-800{--tw-bg-opacity:1;background-color:rgb(41 37 36 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-yellow-400{--tw-bg-opacity:1;background-color:rgb(250 204 21 / var(--tw-bg-opacity, 1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-amber-50{--tw-gradient-from:#fffbeb var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 251 235 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-rose-400{--tw-gradient-from:#fb7185 var(--tw-gradient-from-position);--tw-gradient-to:rgb(251 113 133 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-orange-100{--tw-gradient-to:#ffedd5 var(--tw-gradient-to-position)}.to-pink-500{--tw-gradient-to:#ec4899 var(--tw-gradient-to-position)}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.pb-4{padding-bottom:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-wider{letter-spacing:0.05em}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-cyan-500{--tw-text-opacity:1;color:rgb(6 182 212 / var(--tw-text-opacity, 1))}.text-cyan-600{--tw-text-opacity:1;color:rgb(8 145 178 / var(--tw-text-opacity, 1))}.text-cyan-800{--tw-text-opacity:1;color:rgb(21 94 117 / var(--tw-text-opacity, 1))}.text-cyan-900{--tw-text-opacity:1;color:rgb(22 78 99 / var(--tw-text-opacity, 1))}.text-cyan-950{--tw-text-opacity:1;color:rgb(8 51 68 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.text-rose-950{--tw-text-opacity:1;color:rgb(76 5 25 / var(--tw-text-opacity, 1))}.text-stone-300{--tw-text-opacity:1;color:rgb(214 211 209 / var(--tw-text-opacity, 1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-950{--tw-text-opacity:1;color:rgb(66 32 6 / var(--tw-text-opacity, 1))}.text-stone-900{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-emerald-500{-webkit-text-decoration-color:#10b981;text-decoration-color:#10b981}.decoration-wavy{-webkit-text-decoration-style:wavy;text-decoration-style:wavy}.decoration-2{text-decoration-thickness:2px}.underline-offset-4{text-underline-offset:4px}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-amber-50:hover{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.hover\:bg-cyan-100:hover{--tw-bg-opacity:1;background-color:rgb(207 250 254 / var(--tw-bg-opacity, 1))}.hover\:bg-cyan-200:hover{--tw-bg-opacity:1;background-color:rgb(165 243 252 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-200:hover{--tw-bg-opacity:1;background-color:rgb(167 243 208 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-600:hover{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-200:hover{--tw-bg-opacity:1;background-color:rgb(254 205 211 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-600:hover{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-700:hover{--tw-bg-opacity:1;background-color:rgb(3 105 161 / var(--tw-bg-opacity, 1))}.hover\:bg-stone-100:hover{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.hover\:bg-stone-300:hover{--tw-bg-opacity:1;background-color:rgb(214 211 209 / var(--tw-bg-opacity, 1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-50:disabled{opacity:0.5}@media (min-width: 640px){.sm\:gap-4{gap:1rem}}@media (min-width: 768px){.md\:mt-0{margin-top:0px}.md\:w-auto{width:auto}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:p-8{padding:2rem}.md\:text-2xl{font-size:1.5rem;line-height:2rem}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:mt-0{margin-top:0px}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}</style></head>
+<body class="text-stone-800 flex flex-col min-h-screen">
+
+    <!-- 頂部導覽列 -->
+    <header class="bg-amber-100 border-b-4 border-amber-300 sticky top-0 z-50 shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center">
+            <!-- 標題與標誌 -->
+            <div class="flex items-center space-x-3">
+                <div class="bg-amber-500 text-white p-2.5 rounded-full shadow-inner flex items-center justify-center">
+                    <!-- 石虎簡約SVG圖標 -->
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 3c-1.2 0-2.4.4-3.4 1.2C7.3 5.3 6 7 6 9c0 2.2 1.3 4.2 3.3 5.3 1 .5 2 .7 3.1.7s2.1-.2 3.1-.7c2-1.1 3.3-3.1 3.3-5.3 0-2-1.3-3.7-2.6-4.8C14.4 3.4 13.2 3 12 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M19 6l2-3M5 6L3 3" stroke-linecap="round"></path>
+                        <circle cx="9.5" cy="9.5" r="1.5" fill="currentColor"></circle>
+                        <circle cx="14.5" cy="9.5" r="1.5" fill="currentColor"></circle>
+                        <path d="M11 13s.5 1 1 1 1-1 1-1" stroke-linecap="round"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-black text-amber-900 tracking-wider">石虎兄妹的冒險</h1>
+                    <p class="text-xs text-amber-700 font-bold">國小四年級國語第 3 課差異化輔助教學網</p>
+                </div>
+            </div>
+
+            <!-- 右側按鈕區 (切換模式與下載) -->
+            <div class="flex flex-wrap gap-2 mt-2 lg:mt-0 items-center">
+                <button onclick="switchRole('student')" id="btn-role-student" class="px-3.5 py-2 rounded-full font-bold transition duration-300 transform hover:scale-105 shadow-sm bg-amber-500 text-white text-sm">
+                    <i class="fa-solid fa-child mr-1"></i> 學生學習模式
+                </button>
+                <button onclick="switchRole('teacher')" id="btn-role-teacher" class="px-3.5 py-2 rounded-full font-bold transition duration-300 transform hover:scale-105 shadow-sm bg-white text-stone-600 hover:bg-stone-100 text-sm">
+                    <i class="fa-solid fa-chalkboard-user mr-1"></i> 教師資源對照
+                </button>
+                <button onclick="downloadCode()" class="px-3.5 py-2 rounded-full font-bold transition duration-300 transform hover:scale-105 shadow-sm bg-sky-600 hover:bg-sky-700 text-white text-sm" title="下載此網頁（單一 HTML 檔案，離線可用）">
+                    <i class="fa-solid fa-download mr-1"></i> 下載網頁
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6">
+        
+        <!-- ==================== 學生模式 ==================== -->
+        <div id="section-student" class="space-y-8 animate-fadeIn">
+            
+            <!-- 學習地圖導覽 -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-2xl mx-auto">
+                <button onclick="scrollToAnchor('story-reading')" class="bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-400 p-3 rounded-2xl text-center transition shadow-sm">
+                    <span class="block text-2xl">📖</span>
+                    <span class="text-sm font-bold text-emerald-800">1. 聽讀課文</span>
+                </button>
+                <button onclick="scrollToAnchor('char-learning')" class="bg-cyan-100 hover:bg-cyan-200 border-2 border-cyan-400 p-3 rounded-2xl text-center transition shadow-sm">
+                    <span class="block text-2xl">✏️</span>
+                    <span class="text-sm font-bold text-cyan-800">2. 識字遊戲</span>
+                </button>
+                <button onclick="scrollToAnchor('quiz-section')" class="bg-rose-100 hover:bg-rose-200 border-2 border-rose-400 p-3 rounded-2xl text-center transition shadow-sm">
+                    <span class="block text-2xl">🏆</span>
+                    <span class="text-sm font-bold text-rose-800">3. 挑戰小學堂</span>
+                </button>
+            </div>
+
+            <!-- 1. 課文悅讀館 -->
+            <section id="story-reading" class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-2 border-amber-200">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 pb-4 border-b border-dashed border-amber-200">
+                    <div>
+                        <span class="bg-amber-400 text-amber-950 font-black text-xs px-3 py-1 rounded-full uppercase tracking-wider">第一關</span>
+                        <h2 class="text-2xl font-bold text-amber-900 mt-1">
+                            <i class="fa-solid fa-book-open text-amber-500 mr-2"></i>課文悅讀館
+                        </h2>
+                        <p class="text-sm text-stone-500 mt-1">聽聽故事，看看漂亮的石虎兄妹吧！(每小段不超過三行喔！)</p>
+                    </div>
+                    <!-- 朗讀控制鍵 -->
+                    <div class="mt-4 md:mt-0 flex flex-wrap gap-2 w-full md:w-auto">
+                        <button onclick="startReadAloud()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 px-5 rounded-full shadow-md flex items-center gap-2 text-sm transition transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-volume-high"></i> 播放朗讀
+                        </button>
+                        <button onclick="stopReadAloud()" class="bg-rose-500 hover:bg-rose-600 text-white font-bold py-2.5 px-5 rounded-full shadow-md flex items-center gap-2 text-sm transition transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-circle-stop"></i> 停止
+                        </button>
+                        <button onclick="increaseFontSize()" class="bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold p-2.5 rounded-full text-xs shadow" title="放大字體">
+                            A<i class="fa-solid fa-plus text-[10px]"></i>
+                        </button>
+                        <button onclick="decreaseFontSize()" class="bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold p-2.5 rounded-full text-xs shadow" title="縮小字體">
+                            A<i class="fa-solid fa-minus text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 課文展示板 -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <!-- 石虎插圖區 -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-amber-50 to-orange-100 rounded-2xl p-6 border border-amber-100 text-center flex flex-col justify-center items-center shadow-inner">
+                        <!-- SVG 可愛石虎圖示 -->
+                        <div class="w-48 h-48 bg-white rounded-full flex items-center justify-center p-4 shadow-md mb-4 border-4 border-amber-300 relative overflow-hidden">
+                            <svg class="w-40 h-40 text-amber-700" viewBox="0 0 200 200">
+                                <!-- 耳朵 -->
+                                <path d="M40,70 L20,20 L70,40 Z" fill="#b45309" stroke="#78350f" stroke-width="4"></path>
+                                <path d="M160,70 L180,20 L130,40 Z" fill="#b45309" stroke="#78350f" stroke-width="4"></path>
+                                <!-- 內耳白色斑點 -->
+                                <circle cx="35" cy="45" r="8" fill="white"></circle>
+                                <circle cx="165" cy="45" r="8" fill="white"></circle>
+                                <!-- 臉龐 -->
+                                <circle cx="100" cy="110" r="70" fill="#f59e0b" stroke="#78350f" stroke-width="4"></circle>
+                                <!-- 白條紋 (眼窩到額頭) -->
+                                <path d="M85,50 L88,85" stroke="white" stroke-width="6" stroke-linecap="round"></path>
+                                <path d="M115,50 L112,85" stroke="white" stroke-width="6" stroke-linecap="round"></path>
+                                <path d="M100,45 L100,75" stroke="white" stroke-width="8" stroke-linecap="round"></path>
+                                <!-- 眼睛 -->
+                                <ellipse cx="70" cy="100" rx="10" ry="14" fill="#451a03"></ellipse>
+                                <ellipse cx="130" cy="100" rx="10" ry="14" fill="#451a03"></ellipse>
+                                <!-- 眼中高光 -->
+                                <circle cx="67" cy="95" r="4" fill="white"></circle>
+                                <circle cx="127" cy="95" r="4" fill="white"></circle>
+                                <!-- 鼻子與嘴巴 -->
+                                <polygon points="100,120 92,112 108,112" fill="#ec4899"></polygon>
+                                <path d="M100,120 Q95,128 90,125 M100,120 Q105,128 110,125" stroke="#78350f" stroke-width="3" fill="none"></path>
+                                <!-- 斑點花紋 -->
+                                <circle cx="45" cy="110" r="5" fill="#78350f"></circle>
+                                <circle cx="155" cy="110" r="5" fill="#78350f"></circle>
+                                <circle cx="55" cy="135" r="6" fill="#78350f"></circle>
+                                <circle cx="145" cy="135" r="6" fill="#78350f"></circle>
+                            </svg>
+                            <!-- 動態裝飾 -->
+                            <div class="absolute top-2 right-2 bg-yellow-400 text-yellow-950 px-2 py-0.5 rounded text-xs font-black rotate-12">
+                                台灣特有亞種!
+                            </div>
+                        </div>
+                        <h4 class="font-black text-amber-900 text-lg">大自然的孩子：石虎兄妹</h4>
+                        <p class="text-xs text-amber-800 mt-1">體型像家貓，耳朵圓圓的，耳後有明顯白斑哦！</p>
+                    </div>
+
+                    <!-- 課文文本 (段落分明、不超過3行、超大字級) -->
+                    <div id="story-content-container" class="lg:col-span-7 space-y-6">
+                        
+                        <div class="sentence-card bg-stone-50 hover:bg-amber-50 p-4 rounded-2xl border-l-8 border-amber-400 transition cursor-pointer" data-index="0">
+                            <p class="story-text text-xl md:text-2xl font-bold text-stone-800" style="font-size: 1.4rem;">
+                                傍晚，肚子餓的石虎妹妹吵醒哥哥。
+                            </p>
+                            <p class="story-text text-xl md:text-2xl font-bold text-stone-800 mt-1" style="font-size: 1.4rem;">
+                                他們跑出樹洞，一起去找食物。
+                            </p>
+                        </div>
+
+                        <div class="sentence-card bg-stone-50 hover:bg-amber-50 p-4 rounded-2xl border-l-8 border-amber-400 transition cursor-pointer" data-index="1">
+                            <p class="story-text text-xl md:text-2xl font-bold text-stone-800" style="font-size: 1.4rem;">
+                                前方出現一條灰色馬路。
+                            </p>
+                            <p class="story-text text-xl md:text-2xl font-bold text-stone-800 mt-1" style="font-size: 1.4rem;">
+                                「呼！」大車子像黑影飛過去，好可怕！
+                            </p>
+                            <p class="story-text text-xl md:text-2xl font-bold text-stone-800 mt-1" style="font-size: 1.4rem;">
+                                哥哥叫妹妹躲好，自己向前跑，卻不見了。
+                            </p>
+                        </div>
+
+                        <div class="sentence-card bg-stone-50 hover:bg-amber-50 p-4 rounded-2xl border-l-8 border-amber-400 transition cursor-pointer" data-index="2">
+                            <p class="story-text text-xl md:text-2xl font-bold text-stone-800" style="font-size: 1.4rem;">
+                                妹妹順著腳印走到農舍。
+                            </p>
+                            <p class="story-text text-xl md:text-2xl font-bold text-stone-800 mt-1" style="font-size: 1.4rem;">
+                                天啊！哥哥被關在籠子裡！
+                            </p>
+                            <p class="story-text text-xl md:text-2xl font-bold text-stone-800 mt-1" style="font-size: 1.4rem;">
+                                幸好，好心人檢查哥哥沒受傷，就放走了他。
+                            </p>
+                        </div>
+
+                        <div class="sentence-card bg-stone-50 hover:bg-amber-50 p-4 rounded-2xl border-l-8 border-amber-400 transition cursor-pointer" data-index="3">
+                            <p class="story-text text-xl md:text-2xl font-bold text-stone-800" style="font-size: 1.4rem;">
+                                哥哥高興的說：
+                            </p>
+                            <p class="story-text text-xl md:text-2xl font-bold text-stone-800 mt-1" style="font-size: 1.4rem;">
+                                「人類說，我們都是大自然的孩子！」
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. 識字加油站（互動遊戲） -->
+            <section id="char-learning" class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-2 border-cyan-200">
+                <div class="mb-6 pb-4 border-b border-dashed border-cyan-200">
+                    <span class="bg-cyan-400 text-cyan-950 font-black text-xs px-3 py-1 rounded-full uppercase tracking-wider">第二關</span>
+                    <h2 class="text-2xl font-bold text-cyan-900 mt-1">
+                        <i class="fa-solid fa-spell-check text-cyan-500 mr-2"></i>文字魔法屋
+                    </h2>
+                    <p class="text-sm text-stone-500 mt-1">動動手指，找出正確的字或讀音，累積石虎能量吧！</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- 關卡 A: 形近字辨識 -->
+                    <div class="bg-cyan-50 p-5 rounded-2xl border border-cyan-100 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-cyan-900 mb-3 flex items-center">
+                                <span class="bg-cyan-500 text-white w-6 h-6 rounded-full inline-flex items-center justify-center text-xs mr-2">A</span>
+                                拯救石虎：【巨】與【臣】大作戰
+                            </h3>
+                            <p class="text-sm text-stone-600 mb-4">
+                                <strong class="text-amber-700">記字小魔法：</strong>「巨」比「臣」少兩豎，寫對筆順就不錯！
+                            </p>
+                            <!-- 題目 -->
+                            <div class="bg-white p-4 rounded-xl border border-cyan-200 text-center mb-4">
+                                <p class="text-lg font-bold">我們看見了 <span class="text-cyan-600 border-b-2 border-dashed border-cyan-500 px-3 py-1 bg-cyan-50" id="fill-word">？</span> 大的黑影飛過去。</p>
+                            </div>
+                        </div>
+
+                        <!-- 按鈕選單 -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <button onclick="checkWordGame('巨')" class="bg-white hover:bg-cyan-100 text-cyan-800 font-black py-3 px-4 rounded-xl border-2 border-cyan-300 shadow-sm transition transform active:scale-95 text-center text-xl">
+                                巨 <span class="block text-xs font-normal text-stone-500">(巨大)</span>
+                            </button>
+                            <button onclick="checkWordGame('臣')" class="bg-white hover:bg-cyan-100 text-cyan-800 font-black py-3 px-4 rounded-xl border-2 border-cyan-300 shadow-sm transition transform active:scale-95 text-center text-xl">
+                                臣 <span class="block text-xs font-normal text-stone-500">(大臣)</span>
+                            </button>
+                        </div>
+                        <div id="word-game-feedback" class="mt-3 text-center font-bold text-sm h-6"></div>
+                    </div>
+
+                    <!-- 關卡 B: 多音字大挑戰 -->
+                    <div class="bg-emerald-50 p-5 rounded-2xl border border-emerald-100 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-emerald-900 mb-3 flex items-center">
+                                <span class="bg-emerald-500 text-white w-6 h-6 rounded-full inline-flex items-center justify-center text-xs mr-2">B</span>
+                                聲音大風吹：【朝】多音字
+                            </h3>
+                            <p class="text-sm text-stone-600 mb-4">
+                                <strong class="text-amber-700">讀音小魔法：</strong>朝(ㄔㄠˊ)表示方向；朝(ㄓㄠ)表示早晨。
+                            </p>
+                            <!-- 題目 -->
+                            <div class="bg-white p-4 rounded-xl border border-emerald-200 text-center mb-4">
+                                <p class="text-lg font-bold">我們看著美麗的 <span class="text-emerald-600 border-b-2 border-dashed border-emerald-500 px-3 py-1 bg-emerald-50" id="fill-pron">「朝」</span> 陽升起。</p>
+                            </div>
+                        </div>
+
+                        <!-- 按鈕選單 -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <button onclick="checkPronGame('ㄓㄠ')" class="bg-white hover:bg-emerald-100 text-emerald-800 font-black py-3 px-4 rounded-xl border-2 border-emerald-300 shadow-sm transition transform active:scale-95 text-center text-xl">
+                                ㄓㄠ <span class="block text-xs font-normal text-stone-500">(早晨)</span>
+                            </button>
+                            <button onclick="checkPronGame('ㄔㄠˊ')" class="bg-white hover:bg-emerald-100 text-emerald-800 font-black py-3 px-4 rounded-xl border-2 border-emerald-300 shadow-sm transition transform active:scale-95 text-center text-xl">
+                                ㄔㄠˊ <span class="block text-xs font-normal text-stone-500">(方向)</span>
+                            </button>
+                        </div>
+                        <div id="pron-game-feedback" class="mt-3 text-center font-bold text-sm h-6"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. 森林小學堂（互動測驗） -->
+            <section id="quiz-section" class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-2 border-rose-200">
+                <div class="mb-6 pb-4 border-b border-dashed border-rose-200 flex justify-between items-center flex-wrap gap-2">
+                    <div>
+                        <span class="bg-rose-400 text-rose-950 font-black text-xs px-3 py-1 rounded-full uppercase tracking-wider">第三關</span>
+                        <h2 class="text-2xl font-bold text-rose-900 mt-1">
+                            <i class="fa-solid fa-trophy text-rose-500 mr-2"></i>森林小學堂
+                        </h2>
+                        <p class="text-sm text-stone-500 mt-1">挑戰看看你對故事了解多少！有信心拿滿分嗎？</p>
+                    </div>
+                    <!-- 計分板 -->
+                    <div class="bg-rose-50 text-rose-700 font-black px-4 py-2 rounded-2xl border border-rose-100 flex items-center gap-2">
+                        <span>目前得分：</span>
+                        <span class="text-2xl text-rose-600" id="quiz-score">0</span> / 500
+                    </div>
+                </div>
+
+                <!-- 答題進度條 -->
+                <div class="w-full bg-stone-100 rounded-full h-3 mb-6 relative overflow-hidden">
+                    <div id="quiz-progress" class="bg-gradient-to-r from-rose-400 to-pink-500 h-full rounded-full transition-all duration-300" style="width: 20%;"></div>
+                </div>
+
+                <!-- 題目核心區 -->
+                <div id="quiz-container" class="bg-stone-50 rounded-2xl p-6 border border-stone-200 shadow-inner">
+                <div class="mb-4">
+                    <span class="inline-block bg-rose-500 text-white text-xs px-2.5 py-1 rounded-md font-bold mb-2">單選題</span>
+                    <h3 class="text-xl font-bold text-stone-900">1. 故事的主角是誰？</h3>
+                </div>
+                <div class="space-y-3">
+            
+                    <button onclick="selectOption('A')" class="w-full text-left p-4 rounded-xl border-2 transition flex justify-between items-center bg-white hover:bg-stone-100 border-stone-300 text-stone-700 focus:outline-none">
+                        <span class="text-lg"><strong class="mr-3 text-rose-600">A.</strong> 兩隻可愛的石虎兄妹</span>
+                        <span></span>
+                    </button>
+                
+                    <button onclick="selectOption('B')" class="w-full text-left p-4 rounded-xl border-2 transition flex justify-between items-center bg-white hover:bg-stone-100 border-stone-300 text-stone-700 focus:outline-none">
+                        <span class="text-lg"><strong class="mr-3 text-rose-600">B.</strong> 兩隻愛唱歌的小鳥</span>
+                        <span></span>
+                    </button>
+                
+                    <button onclick="selectOption('C')" class="w-full text-left p-4 rounded-xl border-2 transition flex justify-between items-center bg-white hover:bg-stone-100 border-stone-300 text-stone-700 focus:outline-none">
+                        <span class="text-lg"><strong class="mr-3 text-rose-600">C.</strong> 一隻小黑狗</span>
+                        <span></span>
+                    </button>
+                </div></div>
+
+                <!-- 翻頁控制 -->
+                <div class="flex justify-between items-center mt-6">
+                    <button id="btn-quiz-prev" onclick="prevQuestion()" class="bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold py-2 px-4 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition" disabled="">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> 上一題
+                    </button>
+                    <span class="text-sm font-bold text-stone-500" id="quiz-question-number">第 1 / 5 題</span>
+                    <button id="btn-quiz-next" onclick="nextQuestion()" class="bg-rose-500 hover:bg-rose-600 text-white font-bold py-2 px-4 rounded-xl transition">下一題 <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                </div>
+            </section>
+
+        </div>
+
+
+        <!-- ==================== 教師對照模式 ==================== -->
+        <div id="section-teacher" class="hidden space-y-8 animate-fadeIn">
+            
+            <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200 text-amber-900 text-sm flex gap-3 items-start">
+                <i class="fa-solid fa-circle-info text-xl text-amber-600 mt-0.5"></i>
+                <div>
+                    <strong class="font-bold">教師提示：</strong> 
+                    此區提供康軒版四年級國語第三課《石虎兄妹》的教材大綱對照。包含動物視角、寫作魔法等延伸教材，可用於補救教學的板書引導或學習單編寫。
+                </div>
+            </div>
+
+            <!-- 1. 視角對照 -->
+            <section class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-2 border-amber-200">
+                <div class="mb-6 pb-4 border-b border-dashed border-amber-200">
+                    <h2 class="text-2xl font-bold text-amber-900">
+                        <i class="fa-solid fa-binoculars text-amber-500 mr-2"></i>教學對照一：視角透視鏡 (人類 vs. 動物)
+                    </h2>
+                    <p class="text-sm text-stone-500 mt-1">引導學生從「動物沒見過人類製品」的角度，重新敘述環境物件：</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- 第一組 -->
+                    <div class="border-2 border-stone-100 rounded-2xl overflow-hidden hover:shadow-md transition">
+                        <div class="bg-stone-100 px-4 py-2 font-bold text-stone-700 flex justify-between items-center">
+                            <span>主題一：馬路</span>
+                            <span class="text-xs bg-amber-400 text-amber-950 px-2 py-0.5 rounded-full">雙重視角</span>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <div class="flex items-start gap-3">
+                                <span class="bg-blue-100 text-blue-700 font-bold px-2 py-1 rounded text-xs shrink-0 mt-1">一般視角</span>
+                                <p class="text-stone-700 font-bold text-lg">山坡上出現了一條<span class="text-blue-600 underline decoration-2">筆直的馬路</span>。</p>
+                            </div>
+                            <div class="border-t border-dashed border-stone-200 my-2"></div>
+                            <div class="flex items-start gap-3 bg-amber-50 p-3 rounded-xl border border-amber-100">
+                                <span class="bg-amber-500 text-white font-bold px-2 py-1 rounded text-xs shrink-0 mt-1">石虎視角</span>
+                                <p class="text-amber-900 font-bold text-lg">山坡上出現了一條<span class="text-amber-700 underline decoration-2">筆直的灰色區塊</span>。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 第二組 -->
+                    <div class="border-2 border-stone-100 rounded-2xl overflow-hidden hover:shadow-md transition">
+                        <div class="bg-stone-100 px-4 py-2 font-bold text-stone-700 flex justify-between items-center">
+                            <span>主題二：車子</span>
+                            <span class="text-xs bg-amber-400 text-amber-950 px-2 py-0.5 rounded-full">雙重視角</span>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <div class="flex items-start gap-3">
+                                <span class="bg-blue-100 text-blue-700 font-bold px-2 py-1 rounded text-xs shrink-0 mt-1">一般視角</span>
+                                <p class="text-stone-700 font-bold text-lg">忽然，一輛<span class="text-blue-600 underline decoration-2">大車子</span>閃過眼前。</p>
+                            </div>
+                            <div class="border-t border-dashed border-stone-200 my-2"></div>
+                            <div class="flex items-start gap-3 bg-amber-50 p-3 rounded-xl border border-amber-100">
+                                <span class="bg-amber-500 text-white font-bold px-2 py-1 rounded text-xs shrink-0 mt-1">石虎視角</span>
+                                <p class="text-amber-900 font-bold text-lg">忽然，一道<span class="text-amber-700 underline decoration-2">巨大的黑影</span>閃過眼前。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. 寫作魔法棒 -->
+            <section class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-2 border-cyan-200">
+                <div class="mb-6 pb-4 border-b border-dashed border-cyan-200">
+                    <h2 class="text-2xl font-bold text-cyan-900">
+                        <i class="fa-solid fa-wand-magic-sparkles text-cyan-500 mr-2"></i>教學對照二：寫作魔法棒 (平淡敘述 vs. 畫面描寫)
+                    </h2>
+                    <p class="text-sm text-stone-500 mt-1">透過「前後文法對照」，帶領孩子學習如何將平淡的語句增添生動畫面感：</p>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- 開頭對照 -->
+                    <div class="border border-cyan-100 rounded-2xl overflow-hidden shadow-sm">
+                        <div class="bg-cyan-500 text-white px-5 py-3 font-bold flex items-center justify-between">
+                            <span>📌 文章開頭對比</span>
+                            <span class="text-xs bg-white text-cyan-800 px-2 py-1 rounded-full font-black">點擊下方卡片可查看對照</span>
+                        </div>
+                        <div class="p-5 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div class="bg-stone-50 p-4 rounded-xl border border-stone-200">
+                                <span class="text-xs bg-stone-300 text-stone-800 px-2 py-1 rounded font-bold">平淡敘述</span>
+                                <p class="text-stone-600 mt-3 font-bold leading-relaxed">
+                                    我愛吃小田鼠或青蛙，哥哥喜歡魚或是鴿子。
+                                </p>
+                            </div>
+                            <div class="bg-cyan-50 p-4 rounded-xl border border-cyan-200">
+                                <span class="text-xs bg-cyan-500 text-white px-2 py-1 rounded font-bold">生動畫面描寫 (課本呈現)</span>
+                                <p class="text-cyan-900 mt-3 font-bold leading-relaxed">
+                                    我撥了撥哥哥的尾巴，傍晚橘黃色的夕陽穿過樹洞的縫隙，照在黃黑相間的尾巴上，真美。「哥哥起床啦，我肚子餓了。」我愛吃小田鼠或青蛙，哥哥喜歡魚或是鴿子。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 結尾對照 -->
+                    <div class="border border-emerald-100 rounded-2xl overflow-hidden shadow-sm">
+                        <div class="bg-emerald-600 text-white px-5 py-3 font-bold flex items-center justify-between">
+                            <span>📌 文章結尾對比</span>
+                            <span class="text-xs bg-white text-emerald-800 px-2 py-1 rounded-full font-black">感受餘音繞梁的效果</span>
+                        </div>
+                        <div class="p-5 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div class="bg-stone-50 p-4 rounded-xl border border-stone-200">
+                                <span class="text-xs bg-stone-300 text-stone-800 px-2 py-1 rounded font-bold">純記錄對話</span>
+                                <p class="text-stone-600 mt-3 font-bold leading-relaxed">
+                                    那群人說：「石虎和我們一樣，都是大自然的孩子。」
+                                </p>
+                            </div>
+                            <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200">
+                                <span class="text-xs bg-emerald-500 text-white px-2 py-1 rounded font-bold">深遠餘韻描寫 (課本呈現)</span>
+                                <p class="text-emerald-900 mt-3 font-bold leading-relaxed">
+                                    那群人說：「石虎和我們一樣，都是大自然的孩子。」<span class="text-emerald-700 underline underline-offset-4 decoration-wavy decoration-emerald-500 font-black">這句話到現在還一直迴盪在我的耳邊……。</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="bg-stone-800 text-stone-400 py-6 border-t-4 border-amber-500 mt-12">
+        <div class="max-w-6xl mx-auto px-4 text-center space-y-2">
+            <p class="font-bold text-stone-300">🐾 石虎兄妹的冒險 ‧ 四年級國語第3課課文改寫與輔導工具 🐾</p>
+            <p class="text-xs">設計理念：利用簡單短句、大字體、音聲同步、趣味辨字等策略，破除「見多字而畏縮」的閱讀心理高牆。</p>
+            <p class="text-xs text-stone-500">© 2026 國小國語領域輔助教材編輯 &amp; 補救教學專家。創作者共享開源。</p>
+        </div>
+    </footer>
+
+    <!-- JS 邏輯模組 -->
+    <script>
+        // 1. 全域變數定義
+        let currentFontSize = 24; // 預設超大字體 (px)
+        let isReading = false;
+        let ttsUtterance = null;
+        let score = 0;
+        let currentQuestionIndex = 0;
+
+        // 題目資料庫
+        const quizData = [
+            {
+                question: "故事的主角是誰？",
+                options: [
+                    { key: "A", text: "兩隻可愛的石虎兄妹" },
+                    { key: "B", text: "兩隻愛唱歌的小鳥" },
+                    { key: "C", text: "一隻小黑狗" }
+                ],
+                correct: "A",
+                explanation: "課文一開始就提到「石虎妹妹吵醒哥哥」，明確點出主角是石虎兄妹。"
+            },
+            {
+                question: "故事中像黑影一樣飛過去，讓石虎妹妹很害怕的是什麼？",
+                options: [
+                    { key: "A", text: "天上的烏雲" },
+                    { key: "B", text: "馬路上的大車子" },
+                    { key: "C", text: "飛進樹洞的蝙蝠" }
+                ],
+                correct: "B",
+                explanation: "文中提到「灰色馬路」與「大車子像黑影飛過去，好可怕！」，所以黑影代表車子。"
+            },
+            {
+                question: "哥哥叫妹妹躲好之後，為什麼突然不見了？",
+                options: [
+                    { key: "A", text: "因為哥哥跑去跟好朋友玩耍" },
+                    { key: "B", text: "因為哥哥向前跑而走失，被抓到農舍" },
+                    { key: "C", text: "因為哥哥肚子痛，跑去找醫生" }
+                ],
+                correct: "B",
+                explanation: "哥哥向前跑想越過馬路，結果走失被帶到農舍籠子裡。妹妹最後循著腳印才找到他。"
+            },
+            {
+                question: "農舍的人類發現哥哥後，做了什麼事？",
+                options: [
+                    { key: "A", text: "把哥哥送給動物園關起來" },
+                    { key: "B", text: "檢查哥哥沒有受傷，並放走他" },
+                    { key: "C", text: "處罰哥哥，不給他東西吃" }
+                ],
+                correct: "B",
+                explanation: "文中明確寫道：「幸好，好心人檢查哥哥沒受傷，就放走了他」，展現人類的善良。"
+            },
+            {
+                question: "故事最後，哥哥說人類告訴他什麼重要的事情？",
+                options: [
+                    { key: "A", text: "石虎必須住在農舍裡才安全" },
+                    { key: "B", text: "人類不喜歡石虎，石虎要躲起來" },
+                    { key: "C", text: "石虎和人類一樣，都是大自然的孩子" }
+                ],
+                correct: "C",
+                explanation: "這是本課最核心、溫暖的主旨：「我們都是大自然的孩子！」說明動物與人和諧共生。"
+            }
+        ];
+
+        // 追蹤答題狀態
+        let userAnswers = Array(quizData.length).fill(null);
+        let confirmedAnswers = Array(quizData.length).fill(false);
+
+        // 2. 生命週期初始化
+        window.onload = function() {
+            renderQuestion();
+            updateNavigation();
+        };
+
+        // 3. 角色與模式切換
+        function switchRole(role) {
+            const studentSec = document.getElementById('section-student');
+            const teacherSec = document.getElementById('section-teacher');
+            const btnStudent = document.getElementById('btn-role-student');
+            const btnTeacher = document.getElementById('btn-role-teacher');
+
+            if (role === 'student') {
+                studentSec.classList.remove('hidden');
+                teacherSec.classList.add('hidden');
+                btnStudent.className = "px-3.5 py-2 rounded-full font-bold transition duration-300 transform hover:scale-105 shadow-sm bg-amber-500 text-white text-sm";
+                btnTeacher.className = "px-3.5 py-2 rounded-full font-bold transition duration-300 transform hover:scale-105 shadow-sm bg-white text-stone-600 hover:bg-stone-100 text-sm";
+            } else {
+                studentSec.classList.add('hidden');
+                teacherSec.classList.remove('hidden');
+                btnStudent.className = "px-3.5 py-2 rounded-full font-bold transition duration-300 transform hover:scale-105 shadow-sm bg-white text-stone-600 hover:bg-stone-100 text-sm";
+                btnTeacher.className = "px-3.5 py-2 rounded-full font-bold transition duration-300 transform hover:scale-105 shadow-sm bg-amber-500 text-white text-sm";
+            }
+            stopReadAloud();
+        }
+
+        function scrollToAnchor(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // 4. 字體大小控制
+        function increaseFontSize() {
+            if (currentFontSize < 32) {
+                currentFontSize += 2;
+                updateStoryFontSize();
+            }
+        }
+
+        function decreaseFontSize() {
+            if (currentFontSize > 18) {
+                currentFontSize -= 2;
+                updateStoryFontSize();
+            }
+        }
+
+        function updateStoryFontSize() {
+            const textElements = document.querySelectorAll('.story-text');
+            textElements.forEach(el => {
+                el.style.fontSize = `${currentFontSize / 16}rem`;
+                el.style.lineHeight = `${(currentFontSize * 1.8) / 16}rem`;
+            });
+        }
+
+        // 5. 語音朗讀模組 (TTS)
+        function startReadAloud() {
+            // 先停止可能正在播放的音軌
+            stopReadAloud();
+
+            // 抓取欲朗讀文本
+            const fullText = "石虎兄妹的冒險。傍晚，肚子餓的石虎妹妹吵醒哥哥。他們跑出樹洞，一起去找食物。前方出現一條灰色馬路。呼！大車子像黑影飛過去，好可怕！哥哥叫妹妹躲好，自己向前跑，卻不見了。妹妹順著腳印走到農舍。天啊！哥哥被關在籠子裡！幸好，好心人檢查哥哥沒受傷，就放走了他。哥哥高興的說：人類說，我們都是大自然的孩子！";
+
+            if ('speechSynthesis' in window) {
+                ttsUtterance = new SpeechSynthesisUtterance(fullText);
+                ttsUtterance.lang = 'zh-TW';
+                ttsUtterance.rate = 0.85; // 放慢語速，適合補救教學兒童
+                ttsUtterance.pitch = 1.1;  // 高昂可愛的聲音
+
+                const cards = document.querySelectorAll('.sentence-card');
+                
+                // 動態模擬進度高亮 (TTS 在不同瀏覽器對邊界支持不同，故我們以固定節奏動畫式高亮，提升識字辨認度)
+                cards.forEach(c => c.classList.remove('bg-amber-100', 'border-amber-600'));
+                
+                // 開始朗讀
+                window.speechSynthesis.speak(ttsUtterance);
+                isReading = true;
+
+                // 模擬朗讀聚焦動畫
+                highlightNextCard(cards, 0);
+            } else {
+                showMessageModal("您的瀏覽器不支援語音朗讀功能，建議使用 Chrome 或 Safari 瀏覽器！", "error");
+            }
+        }
+
+        function highlightNextCard(cards, index) {
+            if (!isReading || index >= cards.length) {
+                if (index >= cards.length) {
+                    setTimeout(() => {
+                        stopReadAloud();
+                    }, 4000);
+                }
+                return;
+            }
+            
+            // 清除全部
+            cards.forEach(c => {
+                c.classList.remove('bg-amber-100', 'border-amber-600');
+                c.classList.add('bg-stone-50');
+            });
+
+            // 高亮當前
+            const activeCard = cards[index];
+            activeCard.classList.remove('bg-stone-50');
+            activeCard.classList.add('bg-amber-100', 'border-amber-600');
+
+            // 依據字數估算下一張卡片朗讀時間
+            const textLen = activeCard.innerText.length;
+            const delay = textLen * 280 + 1000; // 字數 * 280ms + 緩衝
+
+            setTimeout(() => {
+                highlightNextCard(cards, index + 1);
+            }, delay);
+        }
+
+        function stopReadAloud() {
+            isReading = false;
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            const cards = document.querySelectorAll('.sentence-card');
+            cards.forEach(c => {
+                c.classList.remove('bg-amber-100', 'border-amber-600');
+                c.classList.add('bg-stone-50');
+            });
+        }
+
+        // 6. 識字小遊戲邏輯
+        function checkWordGame(answer) {
+            const fillBox = document.getElementById('fill-word');
+            const feedback = document.getElementById('word-game-feedback');
+
+            if (answer === '巨') {
+                fillBox.innerText = '巨';
+                fillBox.className = "text-emerald-600 border-b-2 border-emerald-500 px-3 py-1 bg-emerald-50 font-black animate-bounce";
+                feedback.innerHTML = "<span class='text-emerald-600'><i class='fa-solid fa-circle-check'></i> 答對了！寫作「巨大」！石虎能量 +50!</span>";
+                playEffectSound(true);
+            } else {
+                fillBox.innerText = '？';
+                fillBox.className = "text-rose-600 border-b-2 border-dashed border-rose-500 px-3 py-1 bg-rose-50";
+                feedback.innerHTML = "<span class='text-rose-600'><i class='fa-solid fa-circle-xmark'></i> 不對喔，「臣」是指古代服侍君王的人。再試一次！</span>";
+                playEffectSound(false);
+            }
+        }
+
+        function checkPronGame(answer) {
+            const fillBox = document.getElementById('fill-pron');
+            const feedback = document.getElementById('pron-game-feedback');
+
+            if (answer === 'ㄓㄠ') {
+                fillBox.innerHTML = "朝<span class='text-xs text-stone-500'>(ㄓㄠ)</span>";
+                feedback.innerHTML = "<span class='text-emerald-600'><i class='fa-solid fa-circle-check'></i> 答對了！早晨升起的太陽叫「朝陽」！石虎能量 +50!</span>";
+                playEffectSound(true);
+            } else {
+                fillBox.innerHTML = "朝";
+                feedback.innerHTML = "<span class='text-rose-600'><i class='fa-solid fa-circle-xmark'></i> 不對喔，朝(ㄔㄠˊ)表示方向（如「朝向」）。再試試看！</span>";
+                playEffectSound(false);
+            }
+        }
+
+        // 7. 森林小學堂（測驗引擎）
+        function renderQuestion() {
+            const container = document.getElementById('quiz-container');
+            const q = quizData[currentQuestionIndex];
+            const isConfirmed = confirmedAnswers[currentQuestionIndex];
+            const userAns = userAnswers[currentQuestionIndex];
+
+            let html = `
+                <div class="mb-4">
+                    <span class="inline-block bg-rose-500 text-white text-xs px-2.5 py-1 rounded-md font-bold mb-2">單選題</span>
+                    <h3 class="text-xl font-bold text-stone-900">${currentQuestionIndex + 1}. ${q.question}</h3>
+                </div>
+                <div class="space-y-3">
+            `;
+
+            q.options.forEach(opt => {
+                let btnStyle = "bg-white hover:bg-stone-100 border-stone-300 text-stone-700";
+                let statusIcon = "";
+
+                if (userAns === opt.key) {
+                    if (isConfirmed) {
+                        if (opt.key === q.correct) {
+                            btnStyle = "bg-emerald-100 border-emerald-500 text-emerald-800 font-bold";
+                            statusIcon = "<i class='fa-solid fa-circle-check text-emerald-600 text-lg'></i>";
+                        } else {
+                            btnStyle = "bg-rose-100 border-rose-500 text-rose-800 font-bold";
+                            statusIcon = "<i class='fa-solid fa-circle-xmark text-rose-600 text-lg'></i>";
+                        }
+                    } else {
+                        btnStyle = "bg-rose-50 border-rose-400 text-rose-900 font-bold ring-2 ring-rose-200";
+                    }
+                } else if (isConfirmed && opt.key === q.correct) {
+                    btnStyle = "bg-emerald-50 border-emerald-300 text-emerald-800";
+                }
+
+                html += `
+                    <button onclick="selectOption('${opt.key}')" ${isConfirmed ? 'disabled' : ''} class="w-full text-left p-4 rounded-xl border-2 transition flex justify-between items-center ${btnStyle} focus:outline-none">
+                        <span class="text-lg"><strong class="mr-3 text-rose-600">${opt.key}.</strong> ${opt.text}</span>
+                        <span>${statusIcon}</span>
+                    </button>
+                `;
+            });
+
+            html += `</div>`;
+
+            if (isConfirmed) {
+                const isCorrect = userAns === q.correct;
+                html += `
+                    <div class="mt-5 p-4 rounded-xl border-2 ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-rose-50 border-rose-200 text-rose-950'}">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">${isCorrect ? '🎉' : '💡'}</span>
+                            <strong class="font-black">${isCorrect ? '太厲害了！回答正確！' : '別氣餒，看個小提示！'}</strong>
+                        </div>
+                        <p class="text-sm font-semibold">${q.explanation}</p>
+                    </div>
+                `;
+            } else {
+                if (userAns) {
+                    html += `
+                        <button onclick="confirmAnswer()" class="w-full mt-5 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-black py-3 rounded-xl shadow-md transition transform hover:-translate-y-0.5 active:translate-y-0">
+                            確定送出答案
+                        </button>
+                    `;
+                }
+            }
+
+            container.innerHTML = html;
+            updateNavigation();
+        }
+
+        function selectOption(key) {
+            userAnswers[currentQuestionIndex] = key;
+            renderQuestion();
+        }
+
+        function confirmAnswer() {
+            const q = quizData[currentQuestionIndex];
+            const userAns = userAnswers[currentQuestionIndex];
+            confirmedAnswers[currentQuestionIndex] = true;
+
+            if (userAns === q.correct) {
+                score += 100;
+                document.getElementById('quiz-score').innerText = score;
+                playEffectSound(true);
+            } else {
+                playEffectSound(false);
+            }
+
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                showQuizSummary();
+            }
+        }
+
+        function updateNavigation() {
+            const progressPercent = ((currentQuestionIndex + 1) / quizData.length) * 100;
+            document.getElementById('quiz-progress').style.width = `${progressPercent}%`;
+
+            document.getElementById('quiz-question-number').innerText = `第 ${currentQuestionIndex + 1} / ${quizData.length} 題`;
+            document.getElementById('btn-quiz-prev').disabled = (currentQuestionIndex === 0);
+            
+            const btnNext = document.getElementById('btn-quiz-next');
+            if (currentQuestionIndex === quizData.length - 1) {
+                btnNext.innerHTML = `查看總分 <i class="fa-solid fa-flag-checkered ml-1"></i>`;
+                btnNext.className = "bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-xl transition";
+            } else {
+                btnNext.innerHTML = `下一題 <i class="fa-solid fa-arrow-right ml-1"></i>`;
+                btnNext.className = "bg-rose-500 hover:bg-rose-600 text-white font-bold py-2 px-4 rounded-xl transition";
+            }
+        }
+
+        function showQuizSummary() {
+            const container = document.getElementById('quiz-container');
+            const totalQuestions = quizData.length;
+            const correctCount = userAnswers.filter((ans, idx) => ans === quizData[idx].correct).length;
+            
+            let message = "";
+            let starRating = "";
+
+            if (correctCount === 5) {
+                message = "🏆 簡真太完美了！你是石虎保護小達人！";
+                starRating = "⭐⭐⭐⭐⭐";
+            } else if (correctCount >= 3) {
+                message = "🌟 表現得真棒！你對故事理解得很深刻！";
+                starRating = "⭐⭐⭐";
+            } else {
+                message = "💪 再接再厲，多聽讀幾次，一定會拿到高分喔！";
+                starRating = "⭐";
+            }
+
+            container.innerHTML = `
+                <div class="text-center py-6 space-y-4">
+                    <div class="text-5xl">${correctCount === 5 ? '👑' : '🎉'}</div>
+                    <h3 class="text-2xl font-black text-rose-900">森林小學堂・挑戰完成！</h3>
+                    <div class="text-xl font-bold text-amber-600">${starRating}</div>
+                    <div class="bg-white max-w-sm mx-auto p-4 rounded-2xl border-2 border-rose-100 shadow-inner">
+                        <p class="text-stone-600">答對題數：<strong class="text-2xl text-rose-600">${correctCount}</strong> / ${totalQuestions}</p>
+                        <p class="text-stone-600 mt-1">最終總分：<strong class="text-3xl text-rose-600">${score}</strong> 分</p>
+                    </div>
+                    <p class="font-bold text-stone-700">${message}</p>
+                    <button onclick="restartQuiz()" class="bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold py-3 px-6 rounded-2xl shadow-md hover:scale-105 transition transform mt-2">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> 重新挑戰
+                    </button>
+                </div>
+            `;
+        }
+
+        function restartQuiz() {
+            score = 0;
+            currentQuestionIndex = 0;
+            userAnswers = Array(quizData.length).fill(null);
+            confirmedAnswers = Array(quizData.length).fill(false);
+            document.getElementById('quiz-score').innerText = 0;
+            renderQuestion();
+        }
+
+        // 8. 簡約音效回饋輔助 (使用 Web Audio API，無需外部音檔)
+        function playEffectSound(isCorrect) {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const ctx = new AudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                if (isCorrect) {
+                    // 答對音效：兩段短促高音
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                    osc.start();
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime + 0.15);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+                    osc.stop(ctx.currentTime + 0.4);
+                } else {
+                    // 答錯音效：低沉滑音
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(196.00, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                    osc.start();
+                    osc.frequency.exponentialRampToValueAtTime(155.56, ctx.currentTime + 0.3);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+                    osc.stop(ctx.currentTime + 0.4);
+                }
+            } catch (e) {
+                // 忽略音訊環境限制
+            }
+        }
+
+        // 9. 自訂訊息視窗 (取代 alert)
+        function showMessageModal(text, type = "info") {
+            const modal = document.createElement('div');
+            modal.className = "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50 animate-fadeIn";
+            
+            let icon = "fa-circle-info text-blue-500";
+            let btnClass = "bg-blue-500 hover:bg-blue-600";
+            if (type === "error") {
+                icon = "fa-circle-exclamation text-rose-500";
+                btnClass = "bg-rose-500 hover:bg-rose-600";
+            } else if (type === "success") {
+                icon = "fa-circle-check text-emerald-500";
+                btnClass = "bg-emerald-500 hover:bg-emerald-600";
+            }
+
+            modal.innerHTML = `
+                <div class="bg-white rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl space-y-4">
+                    <div class="text-4xl"><i class="fa-solid ${icon}"></i></div>
+                    <p class="font-bold text-stone-700 leading-relaxed">${text}</p>
+                    <button onclick="this.parentElement.parentElement.remove()" class="w-full text-white font-bold py-2.5 rounded-xl transition ${btnClass}">
+                        好，我知道了
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // 10. 下載整份 HTML 原始碼功能
+        function downloadCode() {
+            try {
+                // 自動停止當前進行中的語音朗讀，避免狀態殘留
+                stopReadAloud();
+                
+                // 獲取當前網頁的所有完整 HTML 字串
+                const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+                
+                // 建立一個 Blob 物件
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                
+                // 建立虛擬 <a> 標籤進行下載觸發
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = '石虎兄妹_差異化教學網.html';
+                document.body.appendChild(a);
+                a.click();
+                
+                // 釋放資源
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                // 跳出下載成功提示
+                showMessageModal("🎉 網頁已成功打包並下載！這是一個單一的 HTML 檔案，您可以將它隨意分享、放入 USB，或直接離線雙擊打開，教學互動功能皆能完美運作！", "success");
+            } catch (err) {
+                showMessageModal("下載失敗，您的瀏覽器可能暫時不支援此操作：" + err.message, "error");
+            }
+        }
+    </script>
+
+</body></html>
