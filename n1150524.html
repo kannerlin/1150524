@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>夢N班級自學網站導覽平台</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for cute icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for standard beautiful Sans-Serif font -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f0fdf4; /* Light warm green */
+        }
+        .cute-font {
+            font-family: 'Fredoka One', 'Noto Sans TC', sans-serif;
+        }
+        .card-pop {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-pop:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+        /* Confetti particle styling */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            z-index: 9999;
+            pointer-events: none;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16">
+
+    <!-- Top Banner with Cute Illustrations and Waves -->
+    <header class="bg-gradient-to-r from-emerald-400 via-teal-500 to-cyan-500 text-white relative overflow-hidden shadow-lg">
+        <div class="absolute inset-0 opacity-10">
+            <!-- Background Decorative Grid or Circles -->
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="10%" cy="20%" r="50" fill="white" />
+                <circle cx="90%" cy="80%" r="100" fill="white" />
+                <circle cx="50%" cy="50%" r="80" fill="white" />
+            </svg>
+        </div>
+        
+        <div class="max-w-6xl mx-auto px-6 py-10 md:py-14 relative z-10 text-center">
+            <span class="bg-white/20 text-white text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full border border-white/30 backdrop-blur-sm tracking-wider uppercase mb-3 inline-block">
+                🎒 數位自主學習祕境
+            </span>
+            <h1 class="text-3xl md:text-5xl font-black tracking-tight mb-4 cute-font drop-shadow-sm">
+                夢N班級自學網站導覽 🚀
+            </h1>
+            <p class="text-base md:text-lg text-emerald-50 max-w-2xl mx-auto font-light leading-relaxed">
+                親愛的小朋友！這裡為你準備了超豐富的自主學習島嶼。跟著 AI 夥伴與互動教材，一起開啟知識的冒險旅程，收集屬於你的學習星章吧！
+            </p>
+        </div>
+
+        <!-- Wave divider -->
+        <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none translate-y-1">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-full h-12 text-emerald-50 fill-current">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,57.05,18.3,90.35,27.05,164.1,46.48,245.2,69.52,321.39,56.44Z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 md:px-6 mt-8">
+
+        <!-- Progress Tracker Section -->
+        <section class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 mb-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-2xl shadow-inner animate-pulse">
+                        🏆
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold text-gray-800">我的自學進度條</h2>
+                        <p class="text-xs text-gray-500">每完成一個網站自學，點選卡片上的「我已完成」按鈕喔！</p>
+                    </div>
+                </div>
+                <div class="w-full md:w-2/3">
+                    <div class="flex justify-between text-sm font-semibold text-gray-700 mb-2">
+                        <span id="progress-text">學習進度：0 / 8 (0%)</span>
+                        <span id="cheer-message" class="text-teal-600 font-bold animate-bounce hidden">🎉 棒極了！繼續加油！</span>
+                    </div>
+                    <div class="w-full bg-gray-100 h-5 rounded-full overflow-hidden p-0.5 border border-gray-200">
+                        <div id="progress-bar" class="bg-gradient-to-r from-emerald-400 to-teal-500 h-full rounded-full transition-all duration-700 ease-out" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learning Steps Guidance (Accordion-like but default open) -->
+        <section class="bg-amber-50 border border-amber-200 rounded-2xl p-6 mb-8">
+            <h3 class="text-md font-extrabold text-amber-800 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-map-signs text-amber-600"></i> 
+                自主學習三步驟 —— 這樣自學效果最好！
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Step 1 -->
+                <div class="flex gap-3">
+                    <div class="flex-none w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-sm">1</div>
+                    <div>
+                        <h4 class="font-bold text-amber-900 text-sm mb-1">挑選主題，點擊啟航</h4>
+                        <p class="text-xs text-amber-800/80 leading-relaxed">
+                            在下方挑選你感興趣的課文、生態或解題主題，點擊大按鈕在新視窗中打開自學網站。
+                        </p>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="flex gap-3">
+                    <div class="flex-none w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-sm">2</div>
+                    <div>
+                        <h4 class="font-bold text-amber-900 text-sm mb-1">與 AI 互動或認真閱讀</h4>
+                        <p class="text-xs text-amber-800/80 leading-relaxed">
+                            大多數網站是 Gemini AI 的對話紀錄。細心閱讀 AI 提供的提示、提問或故事，嘗試在腦海中回答問題。
+                        </p>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="flex gap-3">
+                    <div class="flex-none w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-sm">3</div>
+                    <div>
+                        <h4 class="font-bold text-amber-900 text-sm mb-1">標記紀錄，完成挑戰</h4>
+                        <p class="text-xs text-amber-800/80 leading-relaxed">
+                            完成自學後回到本頁，勾選該網站的「我已完成」！集滿 8 個網站即可解鎖自學大師成就！
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Filters Container -->
+        <div class="flex flex-col md:flex-row gap-4 items-center justify-between mb-8">
+            <!-- Search bar -->
+            <div class="relative w-full md:w-80">
+                <input type="text" id="search-input" placeholder="搜尋自學單元..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-emerald-100 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-transparent transition shadow-sm placeholder:text-gray-400 text-gray-700">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-gray-400 text-sm"></i>
+            </div>
+            
+            <!-- Category Filter Tabs -->
+            <div class="flex flex-wrap gap-2 justify-center w-full md:w-auto">
+                <button onclick="filterCategory('all')" id="tab-all" class="category-btn active px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 bg-emerald-500 text-white shadow-sm">
+                    全部顯示
+                </button>
+                <button onclick="filterCategory('語文閱讀')" id="tab-語文閱讀" class="category-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 bg-white text-gray-600 border border-gray-100 hover:bg-gray-50">
+                    📚 語文閱讀
+                </button>
+                <button onclick="filterCategory('生態保育')" id="tab-生態保育" class="category-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 bg-white text-gray-600 border border-gray-100 hover:bg-gray-50">
+                    🌿 生態保育
+                </button>
+                <button onclick="filterCategory('社會與人文')" id="tab-社會與人文" class="category-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 bg-white text-gray-600 border border-gray-100 hover:bg-gray-50">
+                    🏰 社會與人文
+                </button>
+                <button onclick="filterCategory('趣味挑戰')" id="tab-趣味挑戰" class="category-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 bg-white text-gray-600 border border-gray-100 hover:bg-gray-50">
+                    🎯 趣味挑戰
+                </button>
+            </div>
+        </div>
+
+        <!-- Websites Card Grid -->
+        <div id="cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dynamic Cards generated by JavaScript -->
+        </div>
+
+        <!-- No Results Found State -->
+        <div id="no-results" class="hidden text-center py-16 bg-white rounded-2xl border border-gray-100 shadow-inner">
+            <div class="text-5xl mb-4">🔍</div>
+            <h3 class="text-lg font-bold text-gray-700">找不到相符的自學網站</h3>
+            <p class="text-sm text-gray-500 mt-1">請嘗試輸入其他關鍵字或變更篩選類別。</p>
+        </div>
+
+    </main>
+
+    <!-- Success Achievement Dialog (Hidden by default) -->
+    <div id="achievement-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center relative transform scale-90 transition-transform duration-300 shadow-2xl border border-amber-200">
+            <!-- Decorative badge -->
+            <div class="w-24 h-24 bg-gradient-to-tr from-amber-300 to-yellow-500 rounded-full flex items-center justify-center text-5xl mx-auto shadow-lg shadow-amber-200 border-4 border-white -mt-16 mb-4 animate-bounce">
+                👑
+            </div>
+            <h3 class="text-2xl font-black text-amber-800 mb-2 cute-font">自學大師成就達成！</h3>
+            <p class="text-sm text-gray-600 mb-6 leading-relaxed">
+                太棒了！你已經成功探索並完成了所有「夢N班級自學網站」的學習！你擁有無限的求知慾與專注力，繼續保持這份熱情喔！
+            </p>
+            <div class="space-y-2">
+                <button onclick="closeModal()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold py-3 rounded-xl shadow-md shadow-emerald-200 hover:shadow-lg transition-all active:scale-95 text-sm">
+                    太好了！謝謝老師
+                </button>
+                <button onclick="resetProgress()" class="w-full bg-gray-50 text-gray-400 hover:text-gray-600 text-xs py-2 rounded-lg transition-colors">
+                    重設進度並重新挑戰
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background music/audio synthesizer controls (Web Audio API) -->
+    <script>
+        // Web Audio API Sound generator for rewards
+        function playSound(type) {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const ctx = new AudioContext();
+                
+                if (type === 'check') {
+                    // Upward cute slide sound
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    
+                    osc.type = 'sine';
+                    const now = ctx.currentTime;
+                    osc.frequency.setValueAtTime(300, now);
+                    osc.frequency.exponentialRampToValueAtTime(800, now + 0.15);
+                    
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+                    
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+                } else if (type === 'uncheck') {
+                    // Downward dull slide sound
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    
+                    osc.type = 'sine';
+                    const now = ctx.currentTime;
+                    osc.frequency.setValueAtTime(400, now);
+                    osc.frequency.exponentialRampToValueAtTime(200, now + 0.2);
+                    
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                    
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                } else if (type === 'complete') {
+                    // Sweet arpeggio chord for absolute completion!
+                    const now = ctx.currentTime;
+                    const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50]; // C Major Arpeggio
+                    
+                    notes.forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        
+                        osc.type = 'triangle';
+                        osc.frequency.value = freq;
+                        
+                        const delay = idx * 0.08;
+                        gain.gain.setValueAtTime(0, now);
+                        gain.gain.linearRampToValueAtTime(0.12, now + delay + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.4);
+                        
+                        osc.start(now + delay);
+                        osc.stop(now + delay + 0.45);
+                    });
+                }
+            } catch (e) {
+                console.log("Web Audio API not fully supported or blocked by browser gesture policies.");
+            }
+        }
+
+        // Confetti Fireworks Generator
+        function triggerConfetti() {
+            playSound('complete');
+            const colors = ['#f43f5e', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4'];
+            for (let i = 0; i < 120; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '100vh';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.transform = `scale(${Math.random() * 0.8 + 0.5})`;
+                
+                // Random drift and speed parameters
+                const drift = (Math.random() - 0.5) * 40;
+                const speed = Math.random() * 5 + 5;
+                const spin = Math.random() * 360;
+                
+                document.body.appendChild(confetti);
+                
+                // Animate rising up and dropping down
+                let positionY = window.innerHeight;
+                let positionX = parseFloat(confetti.style.left);
+                let speedY = -Math.random() * 15 - 15; // Initial upward thrust
+                let speedX = (Math.random() - 0.5) * 8;
+                const gravity = 0.5;
+                
+                const interval = setInterval(() => {
+                    positionY += speedY;
+                    positionX += speedX;
+                    speedY += gravity; // Gravity pulls it down
+                    
+                    confetti.style.top = positionY + 'px';
+                    confetti.style.left = positionX + 'vw';
+                    confetti.style.transform = `rotate(${positionY * 0.5}deg)`;
+                    
+                    if (positionY > window.innerHeight + 20) {
+                        clearInterval(interval);
+                        confetti.remove();
+                    }
+                }, 16);
+            }
+        }
+    </script>
+
+    <!-- Main Logic and Website Data Model -->
+    <script>
+        // Website data sourced from "夢N班級自學網站.xlsx" with custom enriched student-centric content
+        const sitesData = [
+            {
+                id: "sc-1",
+                title: "第三課石虎兄妹",
+                url: "https://gemini.google.com/share/2b79e5272b17",
+                category: "語文閱讀",
+                categoryEmoji: "📚",
+                difficulty: "★★",
+                timeEst: "15 分鐘",
+                iconClass: "fa-solid fa-paw text-rose-500",
+                description: "故事主角「石虎兄妹」遇到了生活上的考驗！讀讀他們的冒險，幫助你學會如何關懷大自然與身邊的野生動物。",
+                learningPoints: ["石虎生態危機探索", "文章關鍵大意提取", "環境保育素養培養"]
+            },
+            {
+                id: "sc-2",
+                title: "聰明挑戰賽",
+                url: "https://gemini.google.com/share/bd9f796fbefc",
+                category: "趣味挑戰",
+                categoryEmoji: "🎯",
+                difficulty: "★★★",
+                timeEst: "10 分鐘",
+                iconClass: "fa-solid fa-gamepad text-amber-500",
+                description: "緊張刺激的班級知識競技！利用 AI 特製的互動選擇題與思維挑戰，看看你可以得幾分，挑戰當班級的聰明星！",
+                learningPoints: ["多角度邏輯思維", "趣味閱讀考驗", "即時應變與判斷力"]
+            },
+            {
+                id: "sc-3",
+                title: "語文冒險島",
+                url: "https://gemini.google.com/share/1a2cb287dd2f",
+                category: "語文閱讀",
+                categoryEmoji: "📚",
+                difficulty: "★★",
+                timeEst: "20 分鐘",
+                iconClass: "fa-solid fa-compass text-sky-500",
+                description: "登陸神奇的冒險之島！這裡有精心設計的字詞謎題與修辭練習，讓原本枯燥的國語學習變成有趣的探險地圖！",
+                learningPoints: ["修辭法奧祕大解密", "成語與字詞精準搭配", "語句重組與段落創作"]
+            },
+            {
+                id: "sc-4",
+                title: "安平古堡參觀記",
+                url: "https://gemini.google.com/share/c9dade69ecc1",
+                category: "社會與人文",
+                categoryEmoji: "🏰",
+                difficulty: "★★★",
+                timeEst: "15 分鐘",
+                iconClass: "fa-solid fa-gopuram text-orange-500",
+                description: "跟著導覽腳步，一起來到台南安平古堡進行一場時光旅行。看看那道紅磚牆背後，藏著什麼樣的台灣精彩歷史呢？",
+                learningPoints: ["安平歷史背景與文化痕跡", "遊記格式與空間順序寫作法", "古蹟景觀與文獻導讀"]
+            },
+            {
+                id: "sc-5",
+                title: "枯木大飯店",
+                url: "https://gemini.google.com/share/b49230193f87",
+                category: "自然生態",
+                categoryEmoji: "🌿",
+                difficulty: "★",
+                timeEst: "12 分鐘",
+                iconClass: "fa-solid fa-tree text-emerald-500",
+                description: "傾倒的枯樹不是廢物，而是整座森林裡最受歡迎的豪華大飯店！快來認識森林裡的微型房客們，了解大自然的微型生態鏈。",
+                learningPoints: ["自然界物質循環機制", "森林腐木微生態觀察", "生命多樣性與環境共生"]
+            },
+            {
+                id: "sc-6",
+                title: "聰明摘要魔法盒",
+                url: "https://sites.google.com/apps.ntpc.edu.tw/fjytf/%E6%91%98%E8%A6%81",
+                category: "語文閱讀",
+                categoryEmoji: "📚",
+                difficulty: "★★★★",
+                timeEst: "25 分鐘",
+                iconClass: "fa-solid fa-box-open text-purple-500",
+                description: "新北市專屬超酷魔法寶盒！教你用最實用的「刪除、歸納、找出關鍵字」三部曲，讓你一眼看出任何文章的主旨大意！",
+                learningPoints: ["刪除多餘訊息與同義詞", "概括總結多個細節", "直接找出或重新撰寫主題句"]
+            },
+            {
+                id: "sc-7",
+                title: "下課以後",
+                url: "https://gemini.google.com/share/90ce773ab75c",
+                category: "趣味挑戰",
+                categoryEmoji: "🎯",
+                difficulty: "★",
+                timeEst: "10 分鐘",
+                iconClass: "fa-solid fa-bell text-yellow-500",
+                description: "噹噹噹！鐘聲響起，下課以後你都做些什麼？這裡引導大家從日常熟悉的下課生活，去探索屬於自己的寫作好點子。",
+                learningPoints: ["下課活動體驗記錄", "生活寫作素材整理", "時間分配與團體生活觀察"]
+            },
+            {
+                id: "sc-8",
+                title: "跟著石虎波波",
+                url: "https://gemini.google.com/share/cf738593ec3c",
+                category: "自然生態",
+                categoryEmoji: "🌿",
+                difficulty: "★★",
+                timeEst: "15 分鐘",
+                iconClass: "fa-solid fa-seedling text-lime-500",
+                description: "與可愛石虎波波一起在山林裡穿梭！在虛擬對話中協助波波解決過馬路、尋找食物等生活難題，深植保育種子在心中。",
+                learningPoints: ["了解石虎棲地破碎化危機", "學習野生動物路殺防治概念", "同理心與環境友善行動落實"]
+            }
+        ];
+
+        // Global State (Using localstorage to save progress)
+        let completedSites = JSON.parse(localStorage.getItem('dream_n_completed_sites')) || [];
+        let currentFilter = 'all';
+
+        // DOM elements
+        const cardsContainer = document.getElementById('cards-container');
+        const searchInput = document.getElementById('search-input');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const cheerMessage = document.getElementById('cheer-message');
+        const noResults = document.getElementById('no-results');
+        const achievementModal = document.getElementById('achievement-modal');
+
+        // Render cards
+        function renderCards() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            cardsContainer.innerHTML = '';
+            
+            let visibleCount = 0;
+
+            sitesData.forEach(site => {
+                // Filter checks
+                const matchesCategory = currentFilter === 'all' || site.category === currentFilter;
+                const matchesSearch = site.title.toLowerCase().includes(searchTerm) || 
+                                      site.description.toLowerCase().includes(searchTerm) ||
+                                      site.learningPoints.some(pt => pt.toLowerCase().includes(searchTerm));
+
+                if (matchesCategory && matchesSearch) {
+                    visibleCount++;
+                    const isCompleted = completedSites.includes(site.id);
+                    
+                    const card = document.createElement('div');
+                    card.className = `bg-white rounded-2xl border-2 transition-all duration-300 flex flex-col justify-between overflow-hidden relative card-pop ${isCompleted ? 'border-emerald-300 bg-emerald-50/20' : 'border-gray-100 shadow-sm'}`;
+                    
+                    // Badges logic
+                    let difficultyColor = "text-amber-500";
+                    
+                    // Complete Badge Ribbon in top right
+                    const completedRibbon = isCompleted ? 
+                        `<div class="absolute top-0 right-0 bg-emerald-500 text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-circle-check"></i> 已完成
+                         </div>` : '';
+
+                    // Generate Learning Points HTML
+                    let pointsHTML = '';
+                    site.learningPoints.forEach(pt => {
+                        pointsHTML += `<li class="flex items-start gap-1.5 text-xs text-gray-600">
+                            <span class="text-emerald-500 mt-0.5"><i class="fa-solid fa-square-poll-horizontal"></i></span>
+                            <span>${pt}</span>
+                        </li>`;
+                    });
+
+                    card.innerHTML = `
+                        ${completedRibbon}
+                        <div class="p-5 md:p-6 flex-grow">
+                            <!-- Category & Meta Tags -->
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-gray-100 text-gray-600 text-[11px] font-bold px-2 py-0.5 rounded-md">
+                                    ${site.categoryEmoji} ${site.category}
+                                </span>
+                                <span class="text-xs text-gray-400">
+                                    <i class="fa-regular fa-clock"></i> ${site.timeEst}
+                                </span>
+                            </div>
+
+                            <!-- Title -->
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center text-xl shadow-inner border border-gray-100">
+                                    <i class="${site.iconClass}"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-gray-800 text-base md:text-lg leading-snug hover:text-emerald-600">
+                                        ${site.title}
+                                    </h3>
+                                    <div class="flex items-center gap-1">
+                                        <span class="text-[10px] text-gray-400">挑戰難度:</span>
+                                        <span class="text-[10px] ${difficultyColor} font-bold">${site.difficulty}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Description -->
+                            <p class="text-xs text-gray-500 leading-relaxed mb-4 line-clamp-3">
+                                ${site.description}
+                            </p>
+
+                            <!-- Learning Objectives -->
+                            <div class="bg-slate-50/50 rounded-xl p-3.5 border border-dashed border-gray-200">
+                                <div class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">學習小雷達</div>
+                                <ul class="space-y-1.5">
+                                    ${pointsHTML}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Footer Actions -->
+                        <div class="px-5 py-4 bg-gray-50/70 border-t border-gray-100 flex items-center justify-between gap-3">
+                            <!-- Checkbox button to toggling state -->
+                            <button onclick="toggleComplete('${site.id}')" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold transition-colors ${isCompleted ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-white text-gray-500 border border-gray-200 hover:bg-gray-100'}">
+                                <i class="${isCompleted ? 'fa-solid fa-square-check' : 'fa-regular fa-square'}"></i>
+                                <span>${isCompleted ? '重設自學' : '完成自學'}</span>
+                            </button>
+
+                            <!-- Go to Website Button -->
+                            <a href="${site.url}" target="_blank" onclick="autoCheckAfterDelay('${site.id}')" class="flex-grow flex items-center justify-center gap-1.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold py-2 px-3 rounded-lg text-xs shadow-md shadow-emerald-100 transition-all active:scale-95 text-center">
+                                <span>立刻去探索</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    `;
+                    cardsContainer.appendChild(card);
+                }
+            });
+
+            // Handle empty search results state
+            if (visibleCount === 0) {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+            }
+
+            updateProgress();
+        }
+
+        // Toggle state of completion
+        function toggleComplete(id) {
+            const index = completedSites.indexOf(id);
+            if (index > -1) {
+                completedSites.splice(index, 1);
+                playSound('uncheck');
+            } else {
+                completedSites.push(id);
+                playSound('check');
+            }
+            localStorage.setItem('dream_n_completed_sites', JSON.stringify(completedSites));
+            renderCards();
+        }
+
+        // Auto check resource after student clicks explore (optional facilitation)
+        function autoCheckAfterDelay(id) {
+            if (!completedSites.includes(id)) {
+                // Instantly register completion on visit as a rewarding default action
+                completedSites.push(id);
+                localStorage.setItem('dream_n_completed_sites', JSON.stringify(completedSites));
+                // Update slightly later to keep the opening action smooth
+                setTimeout(() => {
+                    renderCards();
+                }, 1000);
+            }
+        }
+
+        // Update overall progress bar
+        function updateProgress() {
+            const total = sitesData.length;
+            const completed = completedSites.length;
+            const percentage = Math.round((completed / total) * 100);
+
+            progressBar.style.width = `${percentage}%`;
+            progressText.innerText = `學習進度：${completed} / ${total} (${percentage}%)`;
+
+            if (completed > 0 && completed < total) {
+                cheerMessage.classList.remove('hidden');
+                cheerMessage.innerText = "🎉 棒極了！繼續加油！";
+            } else if (completed === total) {
+                cheerMessage.classList.remove('hidden');
+                cheerMessage.innerText = "👑 恭喜你！完成所有自學挑戰！";
+                
+                // Only show modal if progress just hit maximum
+                if (localStorage.getItem('showed_success_modal') !== 'true') {
+                    showAchievementModal();
+                }
+            } else {
+                cheerMessage.classList.add('hidden');
+            }
+        }
+
+        // Category switching
+        function filterCategory(category) {
+            currentFilter = category;
+            
+            // Adjust active tab css classes
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.className = "category-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 bg-white text-gray-600 border border-gray-100 hover:bg-gray-50";
+            });
+
+            const activeBtn = document.getElementById(`tab-${category}`);
+            if (activeBtn) {
+                activeBtn.className = "category-btn active px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 bg-emerald-500 text-white shadow-sm";
+            }
+            
+            renderCards();
+        }
+
+        // Achievement Modal Handlers
+        function showAchievementModal() {
+            triggerConfetti();
+            setTimeout(() => {
+                achievementModal.classList.remove('pointer-events-none', 'opacity-0');
+                achievementModal.querySelector('div').classList.remove('scale-90');
+                localStorage.setItem('showed_success_modal', 'true');
+            }, 500);
+        }
+
+        function closeModal() {
+            achievementModal.classList.add('pointer-events-none', 'opacity-0');
+            achievementModal.querySelector('div').classList.add('scale-90');
+        }
+
+        function resetProgress() {
+            completedSites = [];
+            localStorage.removeItem('dream_n_completed_sites');
+            localStorage.setItem('showed_success_modal', 'false');
+            closeModal();
+            renderCards();
+            playSound('uncheck');
+        }
+
+        // Initialize event listeners
+        searchInput.addEventListener('input', renderCards);
+
+        // Load initially
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCards();
+        });
+    </script>
+</body>
+</html>
